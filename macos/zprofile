@@ -3,3 +3,5 @@
 # Configure brew
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
+# Add Docker Desktop CLI tools
+export PATH="$PATH:$HOME/.docker/bin"
