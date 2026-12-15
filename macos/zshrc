@@ -218,3 +218,15 @@ rpaste() {
   done
   scp -r -- "${srcs[@]}" "${1:-.}"
 }
+
+  # ng <port> [extra ngrok args...]
+  # Start an ngrok HTTP tunnel on <port> with a fresh random *.ngrok.dev domain.
+  ng() {
+    if (( $# < 1 )); then
+      print -u2 "usage: ng <port> [ngrok args...]"
+      return 1
+    fi
+    local port=$1
+    shift
+    ngrok http "$port" --url "https://t$(openssl rand -hex 4).ngrok.dev" "$@"
+  }
